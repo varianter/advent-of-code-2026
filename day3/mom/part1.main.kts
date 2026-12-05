@@ -1,21 +1,20 @@
 #!/usr/bin/env kotlin
 
 import java.io.File
+import kotlin.math.min
 
 var rows = File("input").readLines()
 
+var iMax = rows.count() - 1
 var count = 0
 
-for ([r, row] in rows.withIndex()) {
-    for ([c, col] in row.withIndex()) {
-        if (col == '.') continue
-        if (c >= row.length - 1) continue
-        for ([i, v] in row.subSequence(c + 1, row.length).withIndex()) {
-            if (v == '.') continue
-            val s = i + 1
-            if (r + s >= rows.count()) continue
-            if (rows[r + s][c + s] == '.') continue
-            if (rows[r + s][c] == '.') continue
+for (r in 0..<iMax) {
+    for (c in 0..<iMax) {
+        if (rows[r][c] == '.') continue
+        for (sx in 1..min(iMax - c, iMax - r)) {
+            if (rows[r][c + sx] == '.') continue
+            if (rows[r + sx][c + sx] == '.') continue
+            if (rows[r + sx][c] == '.') continue
             count++
         }
     }

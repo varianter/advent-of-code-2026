@@ -1,25 +1,19 @@
 #!/usr/bin/env kotlin
 
 import java.io.File
+import kotlin.math.min
 
 var rows = File("input").readLines()
 
-var maxS = rows[0].length - 1
-
+var iMax = rows.count() - 1
 var count = 0
 
-for ([r, row] in rows.withIndex()) {
-    for ([c, col] in row.withIndex()) {
-        if (col == '.') continue
-        for (sx in 1..(maxS - c)) {
-            for (sy in 0..(rows.count() - r)) {
-                if (r + sy >= rows.count()) continue
-                val v = rows[r + sy][c + sx]
-                if (v == '.') continue
-                if (r + sy + sx >= rows.count()) continue
-                if (c + sx - sy < 0) continue
-                if (r + sx >= rows.count()) continue
-                if (c - sy < 0) continue
+for (r in 0..<iMax) {
+    for (c in 0..<iMax) {
+        if (rows[r][c] == '.') continue
+        for (sx in 1..min(iMax - c, iMax - r)) {
+            for (sy in 0..min(iMax - r - sx, c)) {
+                if (rows[r + sy][c + sx] == '.') continue
                 if (rows[r + sy + sx][c + sx - sy] == '.') continue
                 if (rows[r + sx][c - sy] == '.') continue
                 count++
